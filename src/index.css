@@ -177,22 +177,6 @@
   }
   .od-chip:hover { background: var(--accent-soft); transform: translateY(-1px); }
 
-  /* 跑马灯 —— 设计稿首页唯一的装饰性 flourish */
-  .ticker {
-    padding: 14px 0; overflow: hidden;
-    border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
-    -webkit-mask-image: linear-gradient(90deg, transparent, black 8%, black 92%, transparent);
-    mask-image: linear-gradient(90deg, transparent, black 8%, black 92%, transparent);
-  }
-  .ticker-track { display: flex; gap: 40px; width: max-content; animation: tick 30s linear infinite; }
-  .ticker:hover .ticker-track { animation-play-state: paused; }
-  @keyframes tick { to { transform: translateX(-50%); } }
-  .ticker span {
-    font-family: var(--font-display); font-size: 14px; font-weight: 600;
-    letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted);
-    display: flex; align-items: center; gap: 40px; white-space: nowrap;
-  }
-  .ticker span::after { content: "✳"; color: var(--border); font-size: 12px; }
 
   /* ===== 右侧抽屉（Agent 新建/编辑表单，对齐 design/agent-admin.html）===== */
   .od-drawer-overlay {
@@ -421,7 +405,6 @@
 /* 动效无障碍回退：关闭位移型动效，保留静态状态表达 */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .ticker-track { animation: none; }
   .anim-rise, .anim-shake, .thinking-dot, .od-drawer, .od-drawer-overlay, .od-modal-overlay { animation: none; }
   *, *::before, *::after { transition-duration: 0.01ms !important; }
 }

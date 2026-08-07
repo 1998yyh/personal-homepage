@@ -31,7 +31,7 @@ src/
 ├── stores/         # Pinia：auth.ts（全局唯一 store）
 ├── composables/    # useTheme.ts（亮/暗主题切换，Navbar 与认证页共用）
 ├── router/         # vue-router 路由表 + 全局前置守卫（鉴权在这里，不在组件里）
-├── components/     # Navbar.vue、AuthShell.vue（登录/注册共用外壳）
+├── components/     # Navbar.vue、AuthShell.vue（登录/注册共用外壳）、WeeklyGoalsSection.vue（首页 Hero 右侧的周目标入口卡片 + 右侧抽屉承载完整管理（进行中/已完成 Tab + inline 创建）；接口 lib/weekly-goals-api.ts，类型 types/weekly-goal.ts）
 └── pages/
     ├── DailyReports/   # AI/股票日报 + components/（ReportList、ReportContent）
     ├── DevTools/       # 工具箱：components/ToolLayout.vue + tools/ 下 11 个独立工具 SFC
@@ -202,7 +202,7 @@ watch(() => props.content, (text) => {
 - **设计令牌**的唯一权威来源是 `src/index.css` 顶部的 `:root` 与 `[data-theme="dark"]` 块（oklch 值与设计稿 `site.css` 一致）：`--bg/--surface/--fg/--muted/--border/--accent(--soft/--strong)/--success/--warn/--danger/--domain/--shadow-card/--shadow-lift/--radius`。
 - 这些令牌经 `@theme inline` 映射为 Tailwind 工具类（`bg-bg` / `bg-surface` / `text-fg` / `text-muted` / `border-border` / `bg-accent` / `text-accent-strong` / `shadow-card` / `shadow-lift` 等），**亮暗主题随 `<html data-theme>` 自动切换，不要用 `dark:` 变体，也不要在组件里写死 `text-white`、`bg-white/5` 这类暗色假设**。
 - **主题切换**：`index.html` 内联脚本初始化（localStorage 键 `zhe-theme`，缺省跟随系统），切换逻辑统一走 `src/composables/useTheme.ts`（Navbar 与认证页共用）。
-- 复用 `index.css` 已定义的组件类：`.od-card` / `.od-panel` / `.od-btn`（`-primary`/`-ghost`/`-soft`/`-lg`/`-block`）/ `.od-input` / `.od-label` / `.od-error` / `.od-chip` / `.od-item`（`.active`）/ `.od-nav-link` / `.od-icon-btn` / `.od-modal-overlay`（全屏遮罩弹窗）/ `.od-drawer` + `.od-drawer-overlay`（右侧抽屉）/ `.eyebrow` / `.ticker`，不要重写相同样式。
+- 复用 `index.css` 已定义的组件类：`.od-card` / `.od-panel` / `.od-btn`（`-primary`/`-ghost`/`-soft`/`-lg`/`-block`）/ `.od-input` / `.od-label` / `.od-error` / `.od-chip` / `.od-item`（`.active`）/ `.od-nav-link` / `.od-icon-btn` / `.od-modal-overlay`（全屏遮罩弹窗）/ `.od-drawer` + `.od-drawer-overlay`（右侧抽屉）/ `.eyebrow`，不要重写相同样式。
 - **聊天 markdown**：`MessageBubble` 里用 `.markdown-content.chat-md` 类，区别于日报的 `.markdown-content.theme-ai/.theme-stock`；样式在 `index.css` 定义，不要在组件里内联。
 - **图标一律用 `src/components/AppIcon.vue`**（Lucide 风格 SVG），禁止 emoji 充当图标；新工具/板块在组件内的 `icons` 映射中补充。
 - **登录/注册页**（2026-07-26 起按设计稿重做）：共用 `AuthShell.vue` 外壳（auth-shell 左右分栏 + 返回首页 + 主题切换），字段级校验态用 `.field-msg` / `.od-input.err|.ok`，动效用 `.anim-rise` / `.anim-shake`；旧暗色玻璃拟态类已全部删除，不得再引入。

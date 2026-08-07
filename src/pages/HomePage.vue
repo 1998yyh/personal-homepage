@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import Navbar from '../components/Navbar.vue'
 import AppIcon from '../components/AppIcon.vue'
+import WeeklyGoalsSection from '../components/WeeklyGoalsSection.vue'
 import { useAuthStore } from '../stores/auth'
 
 const auth = useAuthStore()
@@ -23,7 +24,6 @@ const quickTools = [
   { id: 'hash', icon: 'shield-check', name: 'Hash' },
 ]
 
-const tickerWords = ['终身学习', 'AI 应用', '价值投资', '复盘纪律', '自动化', '长期主义', '写作输出']
 </script>
 
 <template>
@@ -31,59 +31,51 @@ const tickerWords = ['终身学习', 'AI 应用', '价值投资', '复盘纪律'
     <!-- 导航栏 -->
     <Navbar />
 
-    <!-- Hero -->
-    <header class="max-w-[1080px] mx-auto px-6 pt-24 pb-16">
-      <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-surface border border-border text-[13px] font-medium tracking-wide text-fg">
-        <span class="w-[7px] h-[7px] rounded-full bg-success animate-pulse" />
-        工作空间已就绪
-      </span>
-      <h1 class="font-display text-[clamp(2.4rem,5.6vw,4.2rem)] font-extrabold leading-[1.12] tracking-[-0.025em] mt-6 mb-5 max-w-[15em]">
-        欢迎回来，<span class="relative whitespace-nowrap">{{ auth.user?.username || '朋友' }}<svg
-          class="absolute left-0 right-0 -bottom-[0.18em] w-full h-[0.28em] text-accent opacity-75"
-          viewBox="0 0 120 12"
-          preserveAspectRatio="none"
-        ><path
-          d="M2 8 Q 16 2, 32 7 T 62 7 T 92 6 T 118 7"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="3.5"
-          stroke-linecap="round"
-        /></svg></span>
-      </h1>
-      <p class="text-lg text-muted max-w-[56ch]">
-        这里记录每日的 AI 情报与市场复盘，也收纳了趁手的开发小工具 —— 把重复的事交给工具，把思考留给自己。
-      </p>
-      <div class="flex gap-3 mt-8 flex-wrap">
-        <router-link
-          to="/ai-news"
-          class="od-btn od-btn-primary !px-[22px] !py-[13px] !text-[15px]"
-        >
-          看看今日日报
-          <AppIcon
-            name="arrow-right"
-            :size="15"
-          />
-        </router-link>
-        <router-link
-          to="/dev-tools"
-          class="od-btn od-btn-ghost !px-[22px] !py-[13px] !text-[15px]"
-        >
-          打开开发工具箱
-        </router-link>
-      </div>
-
-      <!-- 跑马灯 -->
-      <div
-        class="ticker mt-14"
-        aria-hidden="true"
-      >
-        <div class="ticker-track">
-          <span
-            v-for="(word, i) in [...tickerWords, ...tickerWords]"
-            :key="i"
-          >{{ word }}</span>
+    <!-- Hero：左侧欢迎语 + 右侧周目标入口卡片 -->
+    <header class="max-w-[1080px] mx-auto px-6 pt-24 pb-16 grid lg:grid-cols-[minmax(0,1fr)_360px] gap-10 items-center">
+      <div>
+        <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-surface border border-border text-[13px] font-medium tracking-wide text-fg">
+          <span class="w-[7px] h-[7px] rounded-full bg-success animate-pulse" />
+          工作空间已就绪
+        </span>
+        <h1 class="font-display text-[clamp(2.4rem,5.6vw,4.2rem)] font-extrabold leading-[1.12] tracking-[-0.025em] mt-6 mb-5 max-w-[15em]">
+          欢迎回来，<span class="relative whitespace-nowrap">{{ auth.user?.username || '朋友' }}<svg
+            class="absolute left-0 right-0 -bottom-[0.18em] w-full h-[0.28em] text-accent opacity-75"
+            viewBox="0 0 120 12"
+            preserveAspectRatio="none"
+          ><path
+            d="M2 8 Q 16 2, 32 7 T 62 7 T 92 6 T 118 7"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="3.5"
+            stroke-linecap="round"
+          /></svg></span>
+        </h1>
+        <p class="text-lg text-muted max-w-[56ch]">
+          这里记录每日的 AI 情报与市场复盘，也收纳了趁手的开发小工具 —— 把重复的事交给工具，把思考留给自己。
+        </p>
+        <div class="flex gap-3 mt-8 flex-wrap">
+          <router-link
+            to="/ai-news"
+            class="od-btn od-btn-primary !px-[22px] !py-[13px] !text-[15px]"
+          >
+            看看今日日报
+            <AppIcon
+              name="arrow-right"
+              :size="15"
+            />
+          </router-link>
+          <router-link
+            to="/dev-tools"
+            class="od-btn od-btn-ghost !px-[22px] !py-[13px] !text-[15px]"
+          >
+            打开开发工具箱
+          </router-link>
         </div>
       </div>
+
+      <!-- 本周目标入口（卡片 + 抽屉在组件内部） -->
+      <WeeklyGoalsSection />
     </header>
 
     <!-- 板块入口 -->
