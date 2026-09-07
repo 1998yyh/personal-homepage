@@ -1,0 +1,65 @@
+name: deploy
+
+# GitHub Actions 负责构建校验并将静态产物同步到服务器。
+# push 到 main 自动部署，也支持手动触发以便重跑历史提交。
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - '**.md'
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-frontend
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 拉取代码
+        uses: actions/checkout@v4
+
+      - name: 构建前校验
+        env:
+          VITE_API_URL: /api
+        run: |
+          corepack enable
+          corepack prepare pnpm@10.32.0 --activate
+          pnpm install --frozen-lockfile
+          pnpm build
+
+      - name: 配置 SSH
+        run: |
+          mkdir -p ~/.ssh
+          printf '%s' "${{ secrets.DEPLOY_SSH_KEY }}" > ~/.ssh/id_ed25519
+          chmod 600 ~/.ssh/id_ed25519
+          printf '%s' "${{ secrets.SSH_KNOWN_HOSTS }}" > ~/.ssh/known_hosts
+          chmod 644 ~/.ssh/known_hosts
+
+      - name: 创建远端目录
+        run: |
+          ssh -o BatchMode=yes \
+            "${{ vars.SERVER_USER }}@${{ vars.SERVER_HOST }}" \
+            "mkdir -p '${{ vars.REMOTE_DIR }}'"
+
+      - name: 同步构建产物
+        run: |
+          rsync -rlptzD --delete --no-owner --no-group \
+            -e "ssh -o BatchMode=yes" \
+            dist/ "${{ vars.SERVER_USER }}@${{ vars.SERVER_HOST }}:${{ vars.REMOTE_DIR }}/"
+
+      - name: 健康检查
+        run: |
+          for i in $(seq 1 10); do
+            code=$(curl -sS -o /dev/null -w "%{http_code}" \
+              "http://${{ vars.SERVER_HOST }}/" || echo 000)
+            if [ "$code" = "200" ]; then
+              echo "✅ 前端已就绪 (HTTP $code)"
+              exit 0
+            fi
+            echo "等待前端就绪... ($i/10, HTTP $code)"
+            sleep 3
+          done
+          echo "❌ 健康检查失败"
+          exit 1
