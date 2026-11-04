@@ -22,7 +22,7 @@ const auth = useAuthStore()
 const LoginPrototype = import.meta.env.DEV
   ? defineAsyncComponent(() => import('./LoginPrototype/LoginPrototype.vue'))
   : null
-const prototypeActive = computed(() => import.meta.env.DEV && ['A', 'B', 'C'].includes(String(route.query.variant)))
+const prototypeActive = computed(() => import.meta.env.DEV && route.query.variant === 'A')
 
 // 字段级状态（登录只有非空约束，出错后输入即清除）
 const fieldState = reactive<Record<FieldKey, { status: '' | 'err'; msg: string }>>({

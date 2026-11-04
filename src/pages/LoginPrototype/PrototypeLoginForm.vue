@@ -5,8 +5,7 @@ import AppIcon from '../../components/AppIcon.vue'
 const props = withDefaults(defineProps<{
   destination: string
   action?: string
-  layout?: 'stack' | 'inline'
-}>(), { action: '登录，继续我的日常', layout: 'stack' })
+}>(), { action: '登录，继续我的日常' })
 const account = shallowRef('')
 const password = shallowRef('')
 const visible = shallowRef(false)
@@ -23,7 +22,6 @@ function previewLogin() {
 <template>
   <form
     class="lp-form"
-    :class="{ 'lp-form-inline': layout === 'inline' }"
     novalidate
     @submit.prevent="previewLogin"
   >

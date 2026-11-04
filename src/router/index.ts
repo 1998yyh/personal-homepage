@@ -38,7 +38,11 @@ const router = createRouter({
 // 未登录重定向登录页并带 redirect 回跳。
 router.beforeEach(async (to) => {
   // 用完即弃原型不恢复真实登录态，避免已有本地 token 触发资料请求或自动刷新。
-  if (import.meta.env.DEV && to.path === '/login' && ['A', 'B', 'C'].includes(String(to.query.variant))) return true
+  if (import.meta.env.DEV && to.path === '/login' && ['A', 'B', 'C'].includes(String(to.query.variant))) {
+    // 旧方案链接统一回到已选定的 A，避免预览旧书签误进入真实登录。
+    if (to.query.variant !== 'A') return { path: to.path, query: { ...to.query, variant: 'A' } }
+    return true
+  }
   const auth = useAuthStore()
   if (auth.isLoading) {
     await auth.fetchProfile()
