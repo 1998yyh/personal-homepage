@@ -37,6 +37,8 @@ const router = createRouter({
 // 绝大多数页面公开访问；仅 meta.requiresAuth 的路由（如 /studio/*）需登录，
 // 未登录重定向登录页并带 redirect 回跳。
 router.beforeEach(async (to) => {
+  // 用完即弃原型不恢复真实登录态，避免已有本地 token 触发资料请求或自动刷新。
+  if (import.meta.env.DEV && to.path === '/login' && ['A', 'B', 'C'].includes(String(to.query.variant))) return true
   const auth = useAuthStore()
   if (auth.isLoading) {
     await auth.fetchProfile()

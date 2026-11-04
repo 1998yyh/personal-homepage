@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { reactive, ref } from 'vue'
+import { computed, defineAsyncComponent, reactive, ref } from 'vue'
 import { useRouter, useRoute } from 'vue-router'
 import type { AxiosError } from 'axios'
 import { useAuthStore } from '../stores/auth'
@@ -17,6 +17,12 @@ const isLoading = ref(false)
 const router = useRouter()
 const route = useRoute()
 const auth = useAuthStore()
+
+// 原型仅在开发模式显式带 variant 时加载；生产构建保留原有登录页面与认证逻辑。
+const LoginPrototype = import.meta.env.DEV
+  ? defineAsyncComponent(() => import('./LoginPrototype/LoginPrototype.vue'))
+  : null
+const prototypeActive = computed(() => import.meta.env.DEV && ['A', 'B', 'C'].includes(String(route.query.variant)))
 
 // 字段级状态（登录只有非空约束，出错后输入即清除）
 const fieldState = reactive<Record<FieldKey, { status: '' | 'err'; msg: string }>>({
@@ -92,7 +98,11 @@ const handleSubmit = async () => {
 </script>
 
 <template>
-  <AuthShell lede="欢迎回来，继续你的 AI 对话与创作。">
+  <LoginPrototype v-if="prototypeActive && LoginPrototype" />
+  <AuthShell
+    v-else
+    lede="欢迎回来，继续你的 AI 对话与创作。"
+  >
     <div class="auth-logo anim-rise d1">
       <h1>欢迎回来</h1>
       <p>登录你的账户继续探索</p>
