@@ -93,7 +93,7 @@ src/
 
 **领域词汇**（生成台、能力/modelRef、参考图与媒体/素材之分）的唯一权威是 `CONTEXT.md`。
 
-新浪 B/S 信号选股及信号观察池已迁移至 `../guanlan`，本项目已删除对应页面、路由与入口。股票资讯日报继续保留。
+新浪 B/S 信号选股及信号观察池已迁移至 `../xunshi`，本项目已删除对应页面、路由与入口。股票资讯日报继续保留。
 
 ## 后端连接
 
@@ -310,3 +310,7 @@ userNearBottom = scrollHeight - scrollTop - clientHeight < 80  // 阈值 80px
 - 提示词入口使用 `/studio/image?library=1`；生成台默认收起词库，显式入口展开。
 - 已确认的原型存于 `design/archive/ui-refresh/`，仅作视觉参考，不参与应用编译。正式页面不得依赖原型的事件占位弹窗。
 - 改版验证截图存 `results/`（ui-refresh/ui-prototypes），是验证产物不是源码，不参与应用编译。
+
+## 独立管理后台
+
+系统日志查询、运行概览和日志存储由 `../tuanzi-admin` 独立前端提供，复用同一后端的管理员鉴权与 `/api/admin/logs`。本项目不维护日志管理页面。

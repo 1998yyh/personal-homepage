@@ -1,6 +1,6 @@
 # CONTEXT — Web Tools 前端 / 团子后台
 
-股票信号域已迁移至 [观澜](../guanlan/docs/sina-signals-migration.md)。
+股票信号域已迁移至 [循势](../xunshi/docs/sina-signals-migration.md)。
 
 ## 生成台域（Gen Studio）
 
