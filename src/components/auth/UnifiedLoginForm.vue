@@ -76,9 +76,6 @@ async function submit() {
         :size="18"
       />
     </button>
-    <p class="login-account-note">
-      使用现有团子账号，访问已授权的项目。
-    </p>
   </form>
 </template>
 <style scoped>
@@ -95,7 +92,6 @@ async function submit() {
 .login-remember input { accent-color:var(--login-blue); }
 .login-submit { display:flex; align-items:center; justify-content:center; gap:13px; width:100%; min-height:49px; border:0; border-radius:9px; padding:12px 17px; background:var(--login-blue); color:var(--login-on-blue); font:inherit; cursor:pointer; margin-top:20px; }
 .login-submit:disabled { opacity:.65; cursor:wait; }
-.login-account-note { font-size:11px; color:var(--login-muted); text-align:center; margin-top:22px; }
 .login-error { background:var(--login-soft); padding:12px; border-radius:8px; font-size:12px; line-height:1.7; margin-bottom:4px; }
 @media(max-width:760px) { .unified-login-form input:not([type=checkbox]) { font-size:16px; } }
 </style>

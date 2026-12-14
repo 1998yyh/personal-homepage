@@ -167,7 +167,7 @@ const dark = computed(() => theme.value === 'dark')
 .a-destination>div { display:flex; flex-direction:column; flex:1; }
 .a-destination small { color:var(--lp-muted); font-size:11px; }
 .a-destination span { color:var(--lp-ink); font-size:13px; margin-top:3px; }
-.a-form-note { display:flex; gap:7px; justify-content:center; color:var(--lp-muted); font-size:11px; margin-top:4px; }
+.a-form-note { display:flex; align-items:center; gap:7px; justify-content:center; color:var(--lp-muted); font-size:11px; margin-top:22px; }
 .a-footer { display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; color:var(--lp-muted); font-size:10px; }
 @media(min-width:1700px) { .a-story { padding-left:12%; padding-right:12%; } }
 @media(max-width:1050px) { .a-story { padding:32px 30px 25px; } .a-signin { padding:28px 30px 36px; } .a-companion-caption { left:185px; } .a-speech { left:150px; font-size:10px; padding:9px; } .a-intro { margin-top:50px; } }
